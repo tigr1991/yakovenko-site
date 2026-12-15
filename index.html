@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Родословная Яковенко</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='8' r='4' fill='%237a2e2e'/><circle cx='8' cy='24' r='4' fill='%23365a6b'/><circle cx='24' cy='24' r='4' fill='%23365a6b'/><path d='M16 12v6M8 20v-2h16v2' stroke='%232b2620' stroke-width='2' fill='none'/></svg>">
+  <link rel="stylesheet" href="vendor/family-chart.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/family-chart.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">❦</span>
+      <div>
+        <h1>Родословная</h1>
+        <p class="brand-sub" id="stats">загрузка…</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button data-view="tree" class="active">Дерево</button>
+      <button data-view="people">Люди</button>
+      <button data-view="timeline">Хронология</button>
+      <button data-view="sources">Источники</button>
+      <button data-view="check">Проверка <span class="count" id="issues-count"></span></button>
+    </nav>
+    <div class="search">
+      <input id="search" type="search" placeholder="Поиск: имя, фамилия, место…" autocomplete="off">
+      <ul id="search-results" class="search-results" hidden></ul>
+    </div>
+    <div class="top-tools">
+      <button class="chip" id="root-chip" title="Относительно кого показывать родство">Точка отсчёта: <b id="root-name">—</b></button>
+      <label class="switch" title="Показать, как сайт будет выглядеть публично: данные живых людей скрыты">
+        <input type="checkbox" id="public-mode"><span>Публичный режим</span>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-tree" class="screen active">
+      <div id="FamilyChart" class="f3"></div>
+      <aside class="tree-controls">
+        <div class="ctl-row">
+          <label>Предки <select id="depth-up"><option value="">все</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          <label>Потомки <select id="depth-down"><option value="">все</option><option>1</option><option>2</option><option>3</option></select></label>
+        </div>
+        <div class="ctl-row">
+          <button id="btn-orient" title="Сменить ориентацию">⇄ Ориентация</button>
+          <button id="btn-fit" title="Вписать дерево в экран">⤢ Вписать</button>
+        </div>
+        <label class="ctl-check"><input type="checkbox" id="show-siblings" checked> Братья и сёстры</label>
+        <div class="legend">
+          <span><i class="sw sw-m"></i>мужчина</span>
+          <span><i class="sw sw-f"></i>женщина</span>
+          <span>† умер(ла)</span>
+          <span>🔒 скрыт при публикации</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="view-people" class="screen">
+      <div class="page">
+        <div class="page-head">
+          <h2>Люди</h2>
+          <input id="people-filter" type="search" placeholder="Фильтр…">
+          <select id="people-status">
+            <option value="">все</option><option value="dead">умершие</option><option value="alive">живые / неизвестно</option>
+          </select>
+        </div>
+        <div id="surname-bars" class="surname-bars"></div>
+        <table class="people-table">
+          <thead><tr>
+            <th data-sort="name">Имя</th><th data-sort="birth">Годы жизни</th><th>Места</th>
+            <th data-sort="kin">Родство</th><th data-sort="src">Источн.</th>
+          </tr></thead>
+          <tbody id="people-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-timeline" class="screen"><div class="page"><h2>Хронология</h2><div id="timeline"></div></div></section>
+    <section id="view-sources" class="screen"><div class="page"><h2>Источники и документы</h2><div id="sources"></div></div></section>
+    <section id="view-check" class="screen"><div class="page"><h2>Проверка данных</h2><p class="muted">Ошибки, гипотезы и факты без источников. Список обновляется вместе с <code>data/tree.ged</code>.</p><div id="check"></div></div></section>
+  </main>
+
+  <aside id="panel" class="panel" aria-hidden="true">
+    <button class="panel-close" id="panel-close" aria-label="Закрыть">×</button>
+    <div id="panel-body"></div>
+  </aside>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-bar">
+      <span id="lightbox-title"></span>
+      <a id="lightbox-open" target="_blank" rel="noopener">Открыть отдельно ↗</a>
+      <button id="lightbox-close" aria-label="Закрыть">×</button>
+    </div>
+    <div id="lightbox-body" class="lightbox-body"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>window.FT_CONFIG = {"dataBase": "data/", "public": true, "root": "I17"};</script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
